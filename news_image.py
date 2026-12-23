@@ -8,7 +8,7 @@ make(out, brand, scene, mood, panel, place, label, title, highlight, hero, point
   title     max ~60 characters; highlight = exact words inside title to colour
   hero      ('14,119', 'nominations issued in 2026') big number over the picture, or None
   cta, disc optional replacements for the button text and the disclaimer line
-  points    2-3 short facts, max ~70 characters each
+  points    2-3 short facts (4 for poll options A-D), max ~70 characters each
 Verified facts only. Raises AssertionError if the text does not fit: shorten it."""
 import io, os, random
 import cairosvg
@@ -147,6 +147,7 @@ def wrap(d, t, f, w):
 
 def make(out, brand, scene, mood, panel, place, label, title, highlight="", hero=None, points=(), source="", seed=None, cta=None, disc=None):
     name, c0, web, acc, d0 = BR[brand]; cta = cta or c0; disc = disc or d0; bg, ink, sub, hi = PANELS[panel]; hi = hi or acc
+    if panel == "navy": hi = {"brandbuilders": "#FFB067", "chinook": "#E8C46E"}.get(brand, hi)
     im = Image.new("RGB", (W, H), bg)
     im.paste(Image.open(io.BytesIO(cairosvg.svg2png(scene_svg(scene, mood, seed or out).encode()))).convert("RGB"), (0, 0))
     ov = Image.new("L", (1, S)); ov.putdata([int(125 * max(0, 1 - y / 470)) for y in range(S)])
@@ -178,7 +179,7 @@ def make(out, brand, scene, mood, panel, place, label, title, highlight="", hero
                 x += d.textlength(k + " ", font=f); n += 1
             y += int(s * 1.17)
         y += 20
-        for p in points[:3]:
+        for p in points[:4]:
             if draw: d.rounded_rectangle([M, y + ps * .42, M + 16, y + ps * .42 + 16], 4, fill=hi)
             for ln in wrap(d, p, F(ps, "Medium"), W - 2 * M - 40):
                 if draw: d.text((M + 40, y), ln, font=F(ps, "Medium"), fill=ink)
