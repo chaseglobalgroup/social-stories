@@ -1,6 +1,6 @@
 """Illustrated news cards, 1080x1350 JPEG. Needs: pip install pillow cairosvg  (fonts: Poppins, google-fonts folder)
 make(out, brand, scene, mood, panel, place, label, title, highlight, hero, points, source)
-  brand     immigration | academy | brandbuilders | chinook
+  brand     immigration | academy | brandbuilders | chinook | constructions | travels | vrglobal
   scene     city | mountains | prairie | coast | forest | parliament | airport | campus | office | home
   mood      dawn | day | dusk | night | winter
   panel     navy | cream | white | red
@@ -25,7 +25,10 @@ MOODS = {  # sky top, sky low, sun, far, mid, near, lit windows
 BR = {"immigration": ("CHASE GLOBAL IMMIGRATION", "Book with our RCIC", "chaseglobalimmigration.ca", "#D3202F", "General information only, not legal advice. Not affiliated with any government."),
  "academy": ("CHASE GLOBAL ACADEMY", "Talk to our advisors", "info@chaseglobalacademy.com", "#D3202F", "News only, not visa advice. Always check official sources."),
  "brandbuilders": ("THE BRAND BUILDERS", "Book a strategy session", "globalbrandbuilders.com", "#E2711D", "General information only, not financial or investment advice."),
- "chinook": ("CHINOOK FINANCIAL GROUP", "Book a free consultation", "chinookfinancialgroup.ca", "#B58A2E", "General information only. Speak with a licensed advisor.")}
+ "chinook": ("CHINOOK FINANCIAL GROUP", "Book a free consultation", "chinookfinancialgroup.ca", "#B58A2E", "General information only. Speak with a licensed advisor."),
+ "constructions": ("CHINOOK CONSTRUCTIONS LTD.", "Book a consultation", "chinookconstructions.com", "#8A6B47", "General information only. Confirm permit rules with your city."),
+ "travels": ("CHINOOK TRAVELS", "Get a travel quote", "chinooktravels.ca", "#B58A2E", "General information only. Insurance through licensed advisors; terms apply."),
+ "vrglobal": ("VIKASH RATHORE GLOBAL", "Read more on the blog", "vikashrathoreglobal.com", "#B58A2E", "Inspiration and founder lessons.")}
 PANELS = {"navy": ("#0E1C40", "#FFFFFF", "#C5D0E8", "#FF7A80"), "cream": ("#FBF5EA", "#14204A", "#4B5470", None),
           "white": ("#FFFFFF", "#14204A", "#4B5470", None), "red": ("#A81626", "#FFFFFF", "#FFE0E0", "#FFD98A")}
 
@@ -147,7 +150,7 @@ def wrap(d, t, f, w):
 
 def make(out, brand, scene, mood, panel, place, label, title, highlight="", hero=None, points=(), source="", seed=None, cta=None, disc=None):
     name, c0, web, acc, d0 = BR[brand]; cta = cta or c0; disc = disc or d0; bg, ink, sub, hi = PANELS[panel]; hi = hi or acc
-    if panel == "navy": hi = {"brandbuilders": "#FFB067", "chinook": "#E8C46E"}.get(brand, hi)
+    if panel == "navy": hi = {"brandbuilders": "#FFB067", "chinook": "#E8C46E", "travels": "#E8C46E", "vrglobal": "#E8C46E", "constructions": "#D9B98F"}.get(brand, hi)
     im = Image.new("RGB", (W, H), bg)
     im.paste(Image.open(io.BytesIO(cairosvg.svg2png(scene_svg(scene, mood, seed or out).encode()))).convert("RGB"), (0, 0))
     ov = Image.new("L", (1, S)); ov.putdata([int(125 * max(0, 1 - y / 470)) for y in range(S)])
