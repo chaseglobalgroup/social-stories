@@ -1,6 +1,6 @@
 """Illustrated news cards, 1080x1350 JPEG. Needs: pip install pillow cairosvg  (fonts: Poppins, google-fonts folder)
 make(out, brand, scene, mood, panel, place, label, title, highlight, hero, points, source)
-  brand     immigration | academy | brandbuilders | chinook | constructions | travels | vrglobal
+  brand     immigration | academy | brandbuilders | chinook | constructions | travels | vrglobal | wiz
   scene     city | mountains | prairie | coast | forest | parliament | airport | campus | office | home
   mood      dawn | day | dusk | night | winter
   panel     navy | cream | white | red
@@ -28,6 +28,7 @@ BR = {"immigration": ("CHASE GLOBAL IMMIGRATION", "Book with our RCIC", "chasegl
  "chinook": ("CHINOOK FINANCIAL GROUP", "Book a free consultation", "chinookfinancialgroup.ca", "#B58A2E", "General information only. Speak with a licensed advisor."),
  "constructions": ("CHINOOK CONSTRUCTIONS LTD.", "Book a consultation", "chinookconstructions.com", "#8A6B47", "General information only. Confirm permit rules with your city."),
  "travels": ("CHINOOK TRAVELS", "Get a travel quote", "chinooktravels.ca", "#B58A2E", "General information only. Insurance through licensed advisors; terms apply."),
+ "wiz": ("WIZ SYSTEMS", "Share your project with us", "wizsystemscanada.com", "#D81B45", "General information only, not security advice for your business."),
  "vrglobal": ("VIKASH RATHORE GLOBAL", "Read more on the blog", "vikashrathoreglobal.com", "#B58A2E", "Inspiration and founder lessons.")}
 PANELS = {"navy": ("#0E1C40", "#FFFFFF", "#C5D0E8", "#FF7A80"), "cream": ("#FBF5EA", "#14204A", "#4B5470", None),
           "white": ("#FFFFFF", "#14204A", "#4B5470", None), "red": ("#A81626", "#FFFFFF", "#FFE0E0", "#FFD98A")}
